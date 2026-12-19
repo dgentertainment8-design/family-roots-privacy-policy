@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c35">
+  <meta name="description" content="Family Roots – Your Family Tree by Dev Gayatri Digitals. Private, local-first Android family tree, member profiles, relationship finder, special date reminders, and optional Google Drive backup.">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/icon-192.png">
+  <title>Family Roots – Your Family Tree | Dev Gayatri Digitals</title>
+  <style>
+    :root {
+      --bg: #f4f2eb;
+      --surface: #fffefa;
+      --ink: #1e2b27;
+      --muted: #5b6a63;
+      --line: #dde1d8;
+      --brand: #173c35;
+      --brand-deep: #0e2823;
+      --brand-mid: #245348;
+      --gold: #c69b5b;
+      --gold-soft: #f5ebd9;
+      --gold-border: #d9c69f;
+      --soft: #e9f0eb;
+      --shadow: 0 10px 30px rgba(23, 60, 53, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    }
+    a { color: var(--brand); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a:hover { color: var(--brand-mid); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--brand-deep), var(--brand));
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #001c14;
+      border: 1.5px solid var(--gold);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    .brand-mark img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .brand-title {
+      display: block;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: 0.2px;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: #d6e3dc;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #eef5f1;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .nav-links a[aria-current="page"] {
+      background: rgba(198, 155, 91, 0.2);
+      border-color: var(--gold);
+      color: #fff6e6;
+    }
+    .hero {
+      padding: 44px 0 52px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(198, 155, 91, 0.18);
+      border: 1px solid rgba(198, 155, 91, 0.65);
+      color: #f6e3be;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      line-height: 1.18;
+      color: #ffffff;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      color: #dce8e1;
+      font-size: 1.04rem;
+      max-width: 60ch;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #13251f;
+    }
+    .btn-gold:hover {
+      background: #d4ab6d;
+      color: #13251f;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    .hero-card {
+      background: rgba(255, 254, 250, 0.08);
+      border: 1px solid rgba(198, 155, 91, 0.45);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .hero-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: #f6e3be;
+    }
+    .hero-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: #e4eee8;
+    }
+    .hero-list li {
+      padding-left: 20px;
+      position: relative;
+    }
+    .hero-list li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.72rem;
+      top: 3px;
+    }
+    main {
+      padding: 38px 0 56px;
+    }
+    section + section {
+      margin-top: 40px;
+    }
+    .section-head {
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      color: var(--brand);
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-accent {
+      border-color: var(--gold-border);
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--brand);
+    }
+    .card p {
+      margin: 0;
+      color: #36453f;
+      font-size: 0.95rem;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+    .price-region {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .pricing-note {
+      margin: 14px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .notice-box {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-left: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .notice-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--brand);
+    }
+    .notice-box p {
+      margin: 0;
+      color: #36453f;
+      font-size: 0.95rem;
+    }
+    footer {
+      background: var(--brand-deep);
+      color: #d6e3dc;
+      border-top: 2px solid var(--gold);
+      padding: 28px 0;
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #f6e3be;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero { padding: 30px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand" href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/index.html">
+          <span class="brand-mark">
+            <img src="icon-192.png" alt="Family Roots logo" width="44" height="44">
+          </span>
+          <span>
+            <span class="brand-title">Family Roots – Your Family Tree</span>
+            <span class="brand-sub">by Dev Gayatri Digitals</span>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/index.html" aria-current="page">Home</a>
+          <a href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/Family-Roots-Privacy-Policy.html">Privacy Policy</a>
+          <a href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/terms.html">Terms of Service</a>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Android Family History App · Hindi &amp; English</span>
+            <h1>Preserve your family tree, relationships, and milestones privately.</h1>
+            <p>
+              <strong>Family Roots – Your Family Tree</strong> is a local-first Android application by
+              <strong>Dev Gayatri Digitals</strong> designed to help adults build multi-generation family trees,
+              organize member profiles, discover family relationships, and keep backups under their own control.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/Family-Roots-Privacy-Policy.html">Read Privacy Policy</a>
+              <a class="btn btn-ghost" href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/terms.html">Terms of Service</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="App highlights">
+            <h2>Core Design Principles</h2>
+            <ul class="hero-list">
+              <li>Local-first storage on your Android device — no developer-operated family tree server</li>
+              <li>Optional, user-initiated Google Drive backup using limited <code>drive.file</code> access</li>
+              <li>Bilingual interface in Hindi (हिंदी) and English with Light, Dark, and System themes</li>
+              <li>One-time Lifetime purchase options processed through Google Play Billing</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="features-heading">
+      <div class="section-head">
+        <h2 id="features-heading">Application Features</h2>
+        <p>Built to record family generations clearly on your device, with flexible viewing, reminders, and backup choices.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">Genealogy</span>
+          <h3>Family Tree Creation &amp; Management</h3>
+          <p>Add family members, link parents, spouses, children, and siblings, and switch between Complete Tree and My Family views with zoom and fit controls.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Views</span>
+          <h3>Tree View &amp; Card View</h3>
+          <p>Explore generations visually in Tree View or browse your searchable, sortable Member Directory in Card View or List View.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Profiles &amp; Kinship</span>
+          <h3>Member Profiles &amp; Relationship Finder</h3>
+          <p>Store photos, birth/marriage dates, occupations, education, clans, addresses, biographies, and memories, and use Relationship Finder (including custom learned relationships) to trace how members are related.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Milestones</span>
+          <h3>Special Dates &amp; Birthday Reminders</h3>
+          <p>Track member birthdays and marriage anniversaries alongside separate Special Dates countdowns, with optional local Android reminder notifications scheduled on-device at 12:00 AM (midnight) and 7:00 AM when notification and exact-alarm permissions are granted.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Backups</span>
+          <h3>JSON &amp; Google Drive Backup &amp; Restore</h3>
+          <p>Export or share local JSON backups anytime, or optionally sign in with Google and connect Drive (<code>drive.file</code>) to back up and restore from your own “Family Roots Backups” folder.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Accessibility</span>
+          <h3>Hindi &amp; English Language Support</h3>
+          <p>Switch cleanly between Hindi (हिंदी) and English across navigation, forms, relationship labels, reminders, and settings.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="plans-heading">
+      <div class="section-head">
+        <h2 id="plans-heading">Lifetime Plans &amp; Google Play Billing</h2>
+        <p>Exploring the app interface does not require signing in. Adding, editing, and managing records uses one-time non-consumable plans via Google Play Billing.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card card-accent">
+          <div class="price-row">
+            <h3>Ads-Supported Lifetime</h3>
+            <span class="price">₹99</span>
+          </div>
+          <span class="price-region">India pricing (INR)</span>
+          <p>Unlocks family record creation, editing, Special Dates management, and backup import with Google AdMob banner ads (plus UMP consent controls where required).</p>
+        </article>
+
+        <article class="card card-accent">
+          <div class="price-row">
+            <h3>Ad-Free Lifetime</h3>
+            <span class="price">₹199</span>
+          </div>
+          <span class="price-region">India pricing (INR)</span>
+          <p>Unlocks all family tree, profile, Special Dates, and backup features without banner advertisements.</p>
+        </article>
+
+        <article class="card card-accent">
+          <div class="price-row">
+            <h3>Ad-Free Upgrade</h3>
+            <span class="price">₹100</span>
+          </div>
+          <span class="price-region">India pricing (INR)</span>
+          <p>Available to existing Ads-Supported Lifetime owners who want to remove ads with a single upgrade purchase. Purchases can be restored via Google Play Billing.</p>
+        </article>
+      </div>
+      <p class="pricing-note">
+        ₹99, ₹199, and ₹100 are India prices. Actual prices in other countries and regions are displayed by Google Play in the applicable local currency (including applicable taxes).
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-support-heading">
+      <div class="section-head">
+        <h2 id="privacy-support-heading">Privacy, Release Status &amp; Support</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="notice-box">
+          <h3>Your Data Stays Under Your Control</h3>
+          <p>
+            Dev Gayatri Digitals does not operate a server that stores your family-tree records or photos.
+            Optional Google Drive backups are saved directly to your personal Google account when you tap
+            <em>Back Up to Drive</em>. Review full details in our
+            <a href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/Family-Roots-Privacy-Policy.html">Privacy Policy</a>
+            and
+            <a href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/terms.html">Terms of Service</a>.
+          </p>
+        </div>
+
+        <div class="notice-box">
+          <h3>Developer &amp; Support Contact</h3>
+          <p>
+            <strong>Developer:</strong> Dev Gayatri Digitals<br>
+            <strong>Android Package:</strong> <code>com.familyroots.app</code> (currently in Google Play testing / release preparation)<br>
+            <strong>Support Email:</strong>
+            <a href="mailto:support.devgayatridigitals@gmail.com">support.devgayatridigitals@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Family Roots – Your Family Tree</strong> · Provided by <strong>Dev Gayatri Digitals</strong>
+      </div>
+      <div class="footer-links">
+        <a href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/index.html">Home</a>
+        <a href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/Family-Roots-Privacy-Policy.html">Privacy Policy</a>
+        <a href="https://dgentertainment8-design.github.io/family-roots-privacy-policy/terms.html">Terms of Service</a>
+        <a href="mailto:support.devgayatridigitals@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
